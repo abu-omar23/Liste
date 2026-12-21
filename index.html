@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Kickboxen Anfängerkurs – Tracker</title>
+  <title>Kickboxen Anfängerkurs – Liste</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -17,7 +17,6 @@
       --green-bg: #dcfce7;
       --red: #dc2626;
       --red-bg: #fee2e2;
-      --amber: #d97706;
       --amber-bg: #fef3c7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,17 +28,17 @@
       line-height: 1.4;
     }
     .container { max-width: 780px; margin: 0 auto; }
-
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    h1 { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    h1 { font-size: 20px; font-weight: 700; }
     .subtitle { font-size: 13px; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .tabs {
       display: flex;
@@ -51,107 +50,57 @@
     .tab-btn {
       border: 0;
       background: transparent;
-      padding: 7px 14px;
+      padding: 7px 12px;
       border-radius: 7px;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--muted);
       cursor: pointer;
-      transition: all .15s;
     }
-    .tab-btn.active {
-      background: var(--card);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
+    .tab-btn.active { background: var(--card); color: var(--text); }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .stat-card {
+    .status-bar {
       background: var(--card);
-      border-radius: 10px;
-      padding: 12px;
       border: 1px solid var(--border);
-      text-align: center;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .stat-val { font-size: 22px; font-weight: 700; }
-    .stat-label { font-size: 12px; color: var(--muted); }
-    .stat-warn .stat-val { color: var(--amber); }
-    .stat-ok .stat-val { color: var(--green); }
 
     .card {
       background: var(--card);
-      border-radius: 12px;
-      padding: 16px;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-      margin-bottom: 14px;
-    }
-
-    .add-form {
-      display: flex;
-      gap: 8px;
+      border-radius: 12px;
+      padding: 14px;
       margin-bottom: 12px;
     }
-    input[type="text"] {
+    .add-form { display: flex; gap: 8px; margin-bottom: 12px; }
+    input[type="text"], input[type="password"] {
       flex: 1;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 14px;
-      outline: none;
     }
-    input[type="text"]:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-
     .btn {
       border: 0;
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background .15s, transform .1s;
     }
-    .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-ghost { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
-    .btn-ghost:hover { background: #e2e8f0; }
-
-    .toolbar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .toolbar input[type="text"] {
-      padding: 7px 10px;
-      font-size: 13px;
-      min-width: 160px;
-    }
-    .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-    .chip {
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .btn-danger { background: var(--red-bg); color: #991b1b; }
 
     ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .item {
@@ -159,67 +108,34 @@
       border-radius: 10px;
       padding: 12px;
       background: #fff;
-      position: relative;
-      transition: border-color .15s;
     }
-    .item:hover { border-color: #cbd5e1; }
-
     .item-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .item-name {
-      font-weight: 600;
-      font-size: 15px;
-      flex: 1;
-      min-width: 140px;
-    }
-    .item-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .item-name { font-weight: 600; font-size: 15px; }
+    .item-actions { display: flex; align-items: center; gap: 6px; }
     .count-badge {
-      font-weight: 700;
-      font-size: 13px;
-      min-width: 44px;
-      text-align: center;
       background: #f1f5f9;
       padding: 5px 8px;
       border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
     }
     .plus-btn {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
       width: 34px;
       height: 34px;
       border-radius: 8px;
+      border: 0;
+      background: var(--accent);
+      color: #fff;
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .plus-btn:hover { background: var(--accent-hover); }
-    .icon-btn {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-    }
-    .icon-btn:hover { background: #e2e8f0; }
-
     .progress-wrap {
       height: 6px;
       background: #e2e8f0;
@@ -227,123 +143,45 @@
       overflow: hidden;
       margin: 10px 0;
     }
-    .progress-bar {
-      height: 100%;
-      background: var(--accent);
-      transition: width .25s ease;
-    }
+    .progress-bar { height: 100%; background: var(--accent); transition: width .2s; }
     .progress-bar.done { background: var(--green); }
 
-    .item-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .status-toggles { display: flex; gap: 6px; flex-wrap: wrap; }
-    .toggle-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 999px;
+    .item-bottom { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .pill {
       border: 1px solid var(--border);
       background: #f8fafc;
       color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      transition: all .15s;
     }
-    .toggle-pill.is-given {
-      background: var(--amber-bg);
-      color: #92400e;
-      border-color: #fcd34d;
-    }
-    .toggle-pill.is-returned {
-      background: var(--green-bg);
-      color: #166534;
-      border-color: #86efac;
-    }
-    .toggle-pill.is-missing {
-      background: var(--red-bg);
-      color: #991b1b;
-      border-color: #fca5a5;
-    }
+    .pill.given { background: var(--amber-bg); color: #92400e; border-color: #fcd34d; }
+    .pill.returned { background: var(--green-bg); color: #166534; border-color: #86efac; }
+    .pill.missing { background: var(--red-bg); color: #991b1b; border-color: #fca5a5; }
 
-    .details-toggle {
-      font-size: 12px;
-      color: var(--accent);
-      background: none;
-      border: 0;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .details-box {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 12px;
-      color: var(--muted);
-      display: grid;
-      gap: 4px;
-    }
-    .dates-grid {
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
-    .date-tag {
-      background: #f1f5f9;
-      color: var(--text);
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-size: 11px;
-    }
-
-    .popup {
-      position: absolute;
-      right: 12px;
-      top: 48px;
+    .modal-box {
       background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      z-index: 20;
-      min-width: 190px;
+      border-radius: 12px;
+      padding: 16px;
+      width: 100%;
+      max-width: 420px;
+      display: grid;
+      gap: 10px;
     }
-    .popup button {
-      text-align: left;
-      background: transparent;
-      border: 0;
-      padding: 8px 10px;
-      border-radius: 6px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .popup button:hover { background: #f1f5f9; }
-    .popup button.danger { color: var(--red); }
-    .popup button.danger:hover { background: var(--red-bg); }
-
-    .empty {
-      text-align: center;
-      padding: 24px 12px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .backup-bar {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
+    .modal-box label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -352,119 +190,237 @@
     <header>
       <div>
         <h1>Kickboxen Anfängerkurs</h1>
-        <div class="subtitle">8 Einheiten → Wechsel in die normale Gruppe</div>
+        <div class="subtitle">8 Einheiten · Zettel verteilt &amp; zurück · GitHub-Sync</div>
       </div>
-      <div class="tabs">
-        <button id="activeTab" class="tab-btn active">Aktive Kinder</button>
-        <button id="doneTab" class="tab-btn">Fertige Kinder</button>
+      <div class="header-actions">
+        <div class="tabs">
+          <button id="activeTab" class="tab-btn active" type="button">Aktiv</button>
+          <button id="doneTab" class="tab-btn" type="button">Fertig</button>
+        </div>
+        <button id="syncBtn" class="btn btn-ghost" type="button">Neu laden</button>
+        <button id="settingsBtn" class="btn btn-ghost" type="button">GitHub Verbindung</button>
       </div>
     </header>
 
-    <div class="stats">
-      <div class="stat-card">
-        <div class="stat-val" id="statActive">0</div>
-        <div class="stat-label">Aktiv im Kurs</div>
-      </div>
-      <div class="stat-card stat-warn">
-        <div class="stat-val" id="statMissing">0</div>
-        <div class="stat-label">Zettel offen</div>
-      </div>
-      <div class="stat-card stat-ok">
-        <div class="stat-val" id="statDone">0</div>
-        <div class="stat-label">Abgeschlossen</div>
-      </div>
+    <div class="status-bar">
+      <span id="statusText">Nicht verbunden</span>
+      <span id="countsText">0 aktiv · 0 fertig</span>
     </div>
 
     <section class="card" id="activeSection">
       <form class="add-form" id="addForm">
-        <input id="nameInput" type="text" placeholder="Neues Kind hinzufügen (Name)..." autocomplete="off" />
+        <input id="nameInput" type="text" placeholder="Kind hinzufügen..." autocomplete="off" />
         <button class="btn btn-primary" type="submit">+ Hinzufügen</button>
       </form>
-
-      <div class="toolbar">
-        <input id="searchActive" type="text" placeholder="Suchen..." autocomplete="off" />
-        <div class="filter-chips" id="activeFilters">
-          <button type="button" class="chip active" data-filter="all">Alle</button>
-          <button type="button" class="chip" data-filter="not-given">Zettel nicht verteilt</button>
-          <button type="button" class="chip" data-filter="not-returned">Zettel fehlt</button>
-          <button type="button" class="chip" data-filter="almost">Bald fertig (6–7/8)</button>
-        </div>
-      </div>
-
-      <ul id="list"></ul>
+      <ul id="activeList"></ul>
     </section>
 
     <section class="card hidden" id="doneSection">
-      <div class="toolbar">
-        <input id="searchDone" type="text" placeholder="Fertige Kinder suchen..." autocomplete="off" />
-        <div class="filter-chips" id="doneFilters">
-          <button type="button" class="chip active" data-filter="all">Alle</button>
-          <button type="button" class="chip" data-filter="missing">Zettel noch offen</button>
-          <button type="button" class="chip" data-filter="ok">Alles erledigt</button>
-        </div>
-      </div>
-
       <ul id="doneList"></ul>
     </section>
+  </div>
 
-    <div class="backup-bar">
-      <button id="exportBtn" class="btn btn-ghost" type="button">Backup speichern (JSON)</button>
-      <button id="importBtn" class="btn btn-ghost" type="button">Backup laden</button>
-      <input id="importFile" type="file" accept=".json" class="hidden" />
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-box">
+      <h2>GitHub Verbindung (Liste)</h2>
+      <label>
+        GitHub Benutzername
+        <input id="ownerInput" type="text" placeholder="abu-omar23" />
+      </label>
+      <label>
+        Repository Name
+        <input id="repoInput" type="text" placeholder="Datenbank-Kampfpass" />
+      </label>
+      <label>
+        Branch
+        <input id="branchInput" type="text" value="main" />
+      </label>
+      <label>
+        JSON-Dateipfad im Repo
+        <input id="pathInput" type="text" value="anfaenger.json" />
+      </label>
+      <label>
+        GitHub Token
+        <input id="tokenInput" type="password" placeholder="github_pat_..." />
+      </label>
+      <div class="modal-actions">
+        <button id="closeSettingsBtn" class="btn btn-ghost" type="button">Schließen</button>
+        <button id="saveSettingsBtn" class="btn btn-primary" type="button">Speichern &amp; laden</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'anwesenheitsliste_v9';
-    let state = load();
-    let activeItems = state.active || [];
-    let doneItems = state.done || [];
-    let currentTab = 'active';
-    let activeFilter = 'all';
-    let doneFilter = 'all';
+    const CACHE_KEY = 'anwesenheitsliste_v9';
+    const DEFAULT_OWNER = 'abu-omar23';
 
-    const listEl = document.getElementById('list');
-    const doneListEl = document.getElementById('doneList');
-    const addForm = document.getElementById('addForm');
-    const nameInput = document.getElementById('nameInput');
-    const activeTab = document.getElementById('activeTab');
-    const doneTab = document.getElementById('doneTab');
+    let stateData = { active: [], done: [] };
+    let currentSha = null;
+
+    const statusText = document.getElementById('statusText');
+    const countsText = document.getElementById('countsText');
+    const activeList = document.getElementById('activeList');
+    const doneList = document.getElementById('doneList');
     const activeSection = document.getElementById('activeSection');
     const doneSection = document.getElementById('doneSection');
-    const searchActive = document.getElementById('searchActive');
-    const searchDone = document.getElementById('searchDone');
+    const activeTab = document.getElementById('activeTab');
+    const doneTab = document.getElementById('doneTab');
+    const settingsModal = document.getElementById('settingsModal');
 
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ active: activeItems, done: doneItems }));
+    function setStatus(msg) { statusText.textContent = msg; }
+    function today() { return new Date().toLocaleDateString('de-DE'); }
+    function makeId() {
+      return crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
     }
 
-    function load() {
+    function getSettings() {
+      return {
+        owner: (localStorage.getItem('github_owner') || DEFAULT_OWNER).trim(),
+        repo: (localStorage.getItem('github_repo') || '').trim(),
+        branch: (localStorage.getItem('github_branch') || 'main').trim() || 'main',
+        path: (localStorage.getItem('github_list_path') || 'anfaenger.json').trim() || 'anfaenger.json',
+        token: (localStorage.getItem('github_token') || '').trim()
+      };
+    }
+
+    function checkSettings() {
+      const s = getSettings();
+      if (!s.owner || !s.repo || !s.branch || !s.path || !s.token) {
+        throw new Error('Bitte zuerst GitHub Verbindung eintragen.');
+      }
+      return s;
+    }
+
+    function githubFileUrl(s) {
+      return `https://api.github.com/repos/${encodeURIComponent(s.owner)}/${encodeURIComponent(s.repo)}/contents/${s.path}`;
+    }
+
+    function encodeBase64Unicode(text) {
+      return btoa(unescape(encodeURIComponent(text)));
+    }
+
+    function decodeBase64Unicode(base64) {
+      return decodeURIComponent(escape(atob(base64.replace(/\n/g, ''))));
+    }
+
+    function saveLocalCache() {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(stateData));
+    }
+
+    function loadLocalCache() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { active: [], done: [] };
+        const parsed = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+        stateData = {
+          active: Array.isArray(parsed.active) ? parsed.active : [],
+          done: Array.isArray(parsed.done) ? parsed.done : []
+        };
       } catch {
-        return { active: [], done: [] };
+        stateData = { active: [], done: [] };
       }
     }
 
-    function uid() {
-      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    async function loadList() {
+      loadLocalCache();
+      render();
+      const s = getSettings();
+
+      if (!s.owner || !s.repo || !s.token) {
+        setStatus('Lokaler Cache aktiv · GitHub Token fehlt');
+        return;
+      }
+
+      try {
+        setStatus('Lade Liste von GitHub...');
+        const res = await fetch(`${githubFileUrl(s)}?ref=${encodeURIComponent(s.branch)}&cache=${Date.now()}`, {
+          headers: {
+            Authorization: `Bearer ${s.token}`,
+            Accept: 'application/vnd.github+json'
+          }
+        });
+
+        if (res.status === 404) {
+          currentSha = null;
+          setStatus('Verbunden · Datei noch nicht auf GitHub (wird beim Speichern angelegt)');
+          return;
+        }
+        if (!res.ok) throw new Error('GitHub API konnte Liste nicht laden.');
+
+        const file = await res.json();
+        currentSha = file.sha;
+        const parsed = JSON.parse(decodeBase64Unicode(file.content));
+        stateData = {
+          active: Array.isArray(parsed.active) ? parsed.active : [],
+          done: Array.isArray(parsed.done) ? parsed.done : []
+        };
+        saveLocalCache();
+        render();
+        setStatus(`Verbunden · ${s.owner}/${s.repo}/${s.path}`);
+      } catch (err) {
+        setStatus(err.message);
+      }
     }
 
-    function today() {
-      return new Date().toLocaleDateString('de-DE');
+    async function saveList() {
+      saveLocalCache();
+      const s = checkSettings();
+
+      async function getLatestSha() {
+        const res = await fetch(`${githubFileUrl(s)}?ref=${encodeURIComponent(s.branch)}&cache=${Date.now()}`, {
+          headers: {
+            Authorization: `Bearer ${s.token}`,
+            Accept: 'application/vnd.github+json'
+          }
+        });
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error('Aktuelle SHA konnte nicht geladen werden.');
+        const file = await res.json();
+        currentSha = file.sha;
+        return file.sha;
+      }
+
+      async function putFile(sha) {
+        const body = {
+          message: 'Anfängerkurs-Liste aktualisiert',
+          content: encodeBase64Unicode(JSON.stringify(stateData, null, 2)),
+          branch: s.branch
+        };
+        if (sha) body.sha = sha;
+
+        return fetch(githubFileUrl(s), {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${s.token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+      }
+
+      let sha = currentSha || await getLatestSha();
+      let res = await putFile(sha);
+      if (res.status === 409) {
+        sha = await getLatestSha();
+        res = await putFile(sha);
+      }
+      if (!res.ok) throw new Error('Speichern auf GitHub fehlgeschlagen.');
+
+      const result = await res.json();
+      currentSha = result.content?.sha || currentSha;
+      setStatus('Gespeichert auf GitHub');
     }
 
-    function updateStats() {
-      const visibleActive = activeItems.filter(i => i.count < 8);
-      const missingActive = visibleActive.filter(i => !i.enrolled).length;
-      const missingDone = doneItems.filter(i => !i.enrolled).length;
-
-      document.getElementById('statActive').textContent = visibleActive.length;
-      document.getElementById('statMissing').textContent = missingActive + missingDone;
-      document.getElementById('statDone').textContent = doneItems.length;
+    async function persist(actionFn) {
+      actionFn();
+      render();
+      try {
+        await saveList();
+      } catch (err) {
+        setStatus(`Lokal gespeichert · ${err.message}`);
+      }
     }
 
-    function createItemCard(it, isDone) {
+    function renderCard(it, isDone) {
       const li = document.createElement('li');
       li.className = 'item';
 
@@ -478,380 +434,138 @@
       const actions = document.createElement('div');
       actions.className = 'item-actions';
 
-      const count = document.createElement('span');
-      count.className = 'count-badge';
-      count.textContent = `${it.count}/8`;
+      const badge = document.createElement('span');
+      badge.className = 'count-badge';
+      badge.textContent = `${it.count}/8`;
+      actions.append(badge);
 
       if (!isDone) {
-        const plusBtn = document.createElement('button');
-        plusBtn.className = 'plus-btn';
-        plusBtn.title = 'Einheit hinzufügen';
-        plusBtn.textContent = '+';
-        plusBtn.addEventListener('click', () => increment(it.id));
-        actions.append(count, plusBtn);
-      } else {
-        const statusDot = document.createElement('span');
-        statusDot.style.fontSize = '12px';
-        statusDot.style.fontWeight = '600';
-        statusDot.style.padding = '4px 8px';
-        statusDot.style.borderRadius = '6px';
-        if (it.registered && it.enrolled) {
-          statusDot.style.background = 'var(--green-bg)';
-          statusDot.style.color = '#166534';
-          statusDot.textContent = 'Bereit für normale Gruppe';
-        } else {
-          statusDot.style.background = 'var(--red-bg)';
-          statusDot.style.color = '#991b1b';
-          statusDot.textContent = 'Zettel offen';
-        }
-        actions.append(statusDot, count);
+        const plus = document.createElement('button');
+        plus.className = 'plus-btn';
+        plus.type = 'button';
+        plus.textContent = '+';
+        plus.onclick = () => persist(() => {
+          if (it.count < 8) {
+            it.count++;
+            it.dates = it.dates || [];
+            it.dates.push(today());
+            if (it.count === 8) {
+              stateData.active = stateData.active.filter(x => x.id !== it.id);
+              stateData.done.unshift({ ...it, completed: today() });
+            }
+          }
+        });
+        actions.append(plus);
       }
 
-      const menuBtn = document.createElement('button');
-      menuBtn.className = 'icon-btn';
-      menuBtn.title = 'Optionen';
-      menuBtn.textContent = '⋯';
-      menuBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        togglePopup(li, it, isDone);
+      const del = document.createElement('button');
+      del.className = 'btn btn-danger';
+      del.type = 'button';
+      del.textContent = '×';
+      del.onclick = () => persist(() => {
+        if (!confirm(`"${it.name}" löschen?`)) return;
+        if (isDone) stateData.done = stateData.done.filter(x => x.id !== it.id);
+        else stateData.active = stateData.active.filter(x => x.id !== it.id);
       });
-      actions.append(menuBtn);
+      actions.append(del);
 
       top.append(name, actions);
 
       const progWrap = document.createElement('div');
       progWrap.className = 'progress-wrap';
-      const progBar = document.createElement('div');
-      progBar.className = 'progress-bar' + (it.count >= 8 ? ' done' : '');
-      progBar.style.width = `${Math.min(100, (it.count / 8) * 100)}%`;
-      progWrap.append(progBar);
+      const prog = document.createElement('div');
+      prog.className = 'progress-bar' + (isDone ? ' done' : '');
+      prog.style.width = `${Math.min(100, (it.count / 8) * 100)}%`;
+      progWrap.append(prog);
 
       const bottom = document.createElement('div');
       bottom.className = 'item-bottom';
 
-      const toggles = document.createElement('div');
-      toggles.className = 'status-toggles';
-
       const givenBtn = document.createElement('button');
       givenBtn.type = 'button';
-      givenBtn.className = 'toggle-pill' + (it.registered ? ' is-given' : '');
-      givenBtn.textContent = it.registered
-        ? `✓ Zettel verteilt${it.registeredDate ? ' (' + it.registeredDate + ')' : ''}`
-        : 'Zettel verteilen';
-      givenBtn.addEventListener('click', () => toggleFlag(it.id, isDone, 'registered'));
+      givenBtn.className = 'pill' + (it.registered ? ' given' : '');
+      givenBtn.textContent = it.registered ? `✓ Verteilt (${it.registeredDate || ''})` : 'Zettel verteilen';
+      givenBtn.onclick = () => persist(() => {
+        it.registered = !it.registered;
+        it.registeredDate = it.registered ? today() : '';
+      });
 
       const retBtn = document.createElement('button');
       retBtn.type = 'button';
-      retBtn.className = 'toggle-pill ' + (it.enrolled ? 'is-returned' : (isDone ? 'is-missing' : ''));
-      retBtn.textContent = it.enrolled
-        ? `✓ Zettel zurück${it.enrolledDate ? ' (' + it.enrolledDate + ')' : ''}`
-        : 'Zettel noch nicht zurück';
-      retBtn.addEventListener('click', () => toggleFlag(it.id, isDone, 'enrolled'));
-
-      toggles.append(givenBtn, retBtn);
-
-      const detailsBtn = document.createElement('button');
-      detailsBtn.type = 'button';
-      detailsBtn.className = 'details-toggle';
-      detailsBtn.textContent = 'Einheiten anzeigen ▾';
-
-      const detailsBox = document.createElement('div');
-      detailsBox.className = 'details-box hidden';
-
-      if (isDone && it.completed) {
-        const comp = document.createElement('div');
-        comp.innerHTML = `<strong>Abgeschlossen am:</strong> ${it.completed}`;
-        detailsBox.append(comp);
-      }
-
-      if (it.dates && it.dates.length > 0) {
-        const grid = document.createElement('div');
-        grid.className = 'dates-grid';
-        it.dates.forEach((d, idx) => {
-          const tag = document.createElement('span');
-          tag.className = 'date-tag';
-          tag.textContent = `${idx + 1}. ${d}`;
-          grid.append(tag);
-        });
-        detailsBox.append(grid);
-      } else {
-        detailsBox.append('Noch keine Einheiten eingetragen.');
-      }
-
-      detailsBtn.addEventListener('click', () => {
-        const isHidden = detailsBox.classList.toggle('hidden');
-        detailsBtn.textContent = isHidden ? 'Einheiten anzeigen ▾' : 'Einheiten ausblenden ▴';
+      retBtn.className = 'pill ' + (it.enrolled ? 'returned' : (isDone ? 'missing' : ''));
+      retBtn.textContent = it.enrolled ? `✓ Zurück (${it.enrolledDate || ''})` : 'Zettel noch nicht zurück';
+      retBtn.onclick = () => persist(() => {
+        it.enrolled = !it.enrolled;
+        it.enrolledDate = it.enrolled ? today() : '';
+        if (it.enrolled && !it.registered) {
+          it.registered = true;
+          it.registeredDate = today();
+        }
       });
 
-      bottom.append(toggles, detailsBtn);
-      li.append(top, progWrap, bottom, detailsBox);
+      bottom.append(givenBtn, retBtn);
+      li.append(top, progWrap, bottom);
       return li;
     }
 
     function render() {
-      const q = searchActive.value.trim().toLowerCase();
-      listEl.innerHTML = '';
-
-      const filtered = activeItems.filter(it => {
-        if (it.count >= 8) return false;
-        if (q && !it.name.toLowerCase().includes(q)) return false;
-        if (activeFilter === 'not-given' && it.registered) return false;
-        if (activeFilter === 'not-returned' && it.enrolled) return false;
-        if (activeFilter === 'almost' && it.count < 6) return false;
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="empty">Keine aktiven Kinder gefunden.</div>';
-      } else {
-        filtered.forEach(it => listEl.append(createItemCard(it, false)));
-      }
-
-      updateStats();
-      save();
+      activeList.innerHTML = '';
+      doneList.innerHTML = '';
+      stateData.active.forEach(it => activeList.append(renderCard(it, false)));
+      stateData.done.forEach(it => doneList.append(renderCard(it, true)));
+      countsText.textContent = `${stateData.active.length} aktiv · ${stateData.done.length} fertig`;
     }
 
-    function renderDone() {
-      const q = searchDone.value.trim().toLowerCase();
-      doneListEl.innerHTML = '';
-
-      const filtered = doneItems.filter(it => {
-        if (q && !it.name.toLowerCase().includes(q)) return false;
-        if (doneFilter === 'missing' && (it.registered && it.enrolled)) return false;
-        if (doneFilter === 'ok' && !(it.registered && it.enrolled)) return false;
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        doneListEl.innerHTML = '<div class="empty">Noch keine fertigen Kinder in dieser Ansicht.</div>';
-      } else {
-        filtered.forEach(it => doneListEl.append(createItemCard(it, true)));
-      }
-
-      updateStats();
-      save();
-    }
-
-    function togglePopup(li, item, isDone) {
-      const old = li.querySelector('.popup');
-      if (old) { old.remove(); return; }
-      document.querySelectorAll('.popup').forEach(p => p.remove());
-
-      const pop = document.createElement('div');
-      pop.className = 'popup';
-
-      const edit = document.createElement('button');
-      edit.textContent = '✏️ Name bearbeiten';
-      edit.onclick = () => {
-        const neu = prompt('Neuer Name:', item.name);
-        if (neu && neu.trim()) item.name = neu.trim();
-        pop.remove();
-        render(); renderDone();
-      };
-      pop.append(edit);
-
-      if (!isDone) {
-        const dec = document.createElement('button');
-        dec.textContent = '↩️ Letzte Einheit abziehen';
-        dec.onclick = () => {
-          if (item.count > 0) {
-            item.count--;
-            item.dates.pop();
-          }
-          pop.remove();
-          render();
-        };
-        pop.append(dec);
-      } else {
-        const moveBack = document.createElement('button');
-        moveBack.textContent = '↩️ Zurück zu Aktive (7/8)';
-        moveBack.onclick = () => {
-          doneItems = doneItems.filter(x => x.id !== item.id);
-          const existing = activeItems.find(x => x.id === item.id);
-          const restored = { ...item, count: 7 };
-          if (Array.isArray(restored.dates) && restored.dates.length > 7) {
-            restored.dates = restored.dates.slice(0, 7);
-          }
-          if (existing) {
-            Object.assign(existing, restored);
-          } else {
-            activeItems.unshift(restored);
-          }
-          pop.remove();
-          render(); renderDone();
-        };
-        pop.append(moveBack);
-      }
-
-      const del = document.createElement('button');
-      del.className = 'danger';
-      del.textContent = '🗑️ Eintrag löschen';
-      del.onclick = () => {
-        if (confirm(`"${item.name}" wirklich löschen?`)) {
-          if (isDone) {
-            doneItems = doneItems.filter(x => x.id !== item.id);
-          } else {
-            activeItems = activeItems.filter(x => x.id !== item.id);
-          }
-          render(); renderDone();
-        }
-        pop.remove();
-      };
-      pop.append(del);
-
-      li.append(pop);
-      setTimeout(() => {
-        document.addEventListener('click', function close(e) {
-          if (!li.contains(e.target)) {
-            pop.remove();
-            document.removeEventListener('click', close);
-          }
-        });
-      }, 0);
-    }
-
-    function addItem(name) {
-      if (!name.trim()) return;
-      activeItems.unshift({
-        id: uid(),
-        name: name.trim(),
-        count: 0,
-        dates: [],
-        registered: false,
-        enrolled: false,
-        registeredDate: '',
-        enrolledDate: ''
-      });
-      render();
-    }
-
-    function increment(id) {
-      const datum = today();
-      activeItems = activeItems.map(i => {
-        if (i.id === id && i.count < 8) {
-          i.count++;
-          if (!Array.isArray(i.dates)) i.dates = [];
-          i.dates.push(datum);
-          if (i.count === 8) {
-            doneItems.unshift({ ...i, dates: [...i.dates], completed: datum });
-          }
-        }
-        return i;
-      });
-      render(); renderDone();
-    }
-
-    function toggleFlag(id, isDone, field) {
-      const list = isDone ? doneItems : activeItems;
-      const dateField = field === 'registered' ? 'registeredDate' : 'enrolledDate';
-      const datum = today();
-
-      const updated = list.map(i => {
-        if (i.id !== id) return i;
-        const newVal = !i[field];
-        const next = { ...i, [field]: newVal, [dateField]: newVal ? datum : '' };
-        // Wenn Zettel zurückgegeben wird, automatisch auch als verteilt markieren
-        if (field === 'enrolled' && newVal && !next.registered) {
-          next.registered = true;
-          next.registeredDate = datum;
-        }
-        return next;
-      });
-
-      if (isDone) {
-        doneItems = updated;
-        renderDone();
-      } else {
-        activeItems = updated;
-        render();
-      }
-    }
-
-    addForm.addEventListener('submit', (e) => {
+    document.getElementById('addForm').addEventListener('submit', e => {
       e.preventDefault();
-      addItem(nameInput.value);
-      nameInput.value = '';
-      nameInput.focus();
+      const input = document.getElementById('nameInput');
+      const name = input.value.trim();
+      if (!name) return;
+      persist(() => {
+        stateData.active.unshift({
+          id: makeId(), name, count: 0, dates: [],
+          registered: false, enrolled: false, registeredDate: '', enrolledDate: ''
+        });
+      });
+      input.value = '';
+      input.focus();
     });
 
-    activeTab.addEventListener('click', () => {
-      currentTab = 'active';
+    activeTab.onclick = () => {
       activeSection.classList.remove('hidden');
       doneSection.classList.add('hidden');
       activeTab.classList.add('active');
       doneTab.classList.remove('active');
-    });
-
-    doneTab.addEventListener('click', () => {
-      currentTab = 'done';
+    };
+    doneTab.onclick = () => {
       activeSection.classList.add('hidden');
       doneSection.classList.remove('hidden');
-      activeTab.classList.remove('active');
       doneTab.classList.add('active');
-    });
+      activeTab.classList.remove('active');
+    };
 
-    searchActive.addEventListener('input', render);
-    searchDone.addEventListener('input', renderDone);
+    document.getElementById('syncBtn').onclick = loadList;
+    document.getElementById('settingsBtn').onclick = () => {
+      const s = getSettings();
+      document.getElementById('ownerInput').value = s.owner;
+      document.getElementById('repoInput').value = s.repo;
+      document.getElementById('branchInput').value = s.branch;
+      document.getElementById('pathInput').value = s.path;
+      document.getElementById('tokenInput').value = s.token;
+      settingsModal.classList.remove('hidden');
+    };
+    document.getElementById('closeSettingsBtn').onclick = () => settingsModal.classList.add('hidden');
+    document.getElementById('saveSettingsBtn').onclick = () => {
+      localStorage.setItem('github_owner', document.getElementById('ownerInput').value.trim() || DEFAULT_OWNER);
+      localStorage.setItem('github_repo', document.getElementById('repoInput').value.trim());
+      localStorage.setItem('github_branch', document.getElementById('branchInput').value.trim() || 'main');
+      localStorage.setItem('github_list_path', document.getElementById('pathInput').value.trim() || 'anfaenger.json');
+      localStorage.setItem('github_token', document.getElementById('tokenInput').value.trim());
+      settingsModal.classList.add('hidden');
+      loadList();
+    };
 
-    document.querySelectorAll('#activeFilters .chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#activeFilters .chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeFilter = btn.dataset.filter;
-        render();
-      });
-    });
-
-    document.querySelectorAll('#doneFilters .chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#doneFilters .chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        doneFilter = btn.dataset.filter;
-        renderDone();
-      });
-    });
-
-    // Backup Export / Import
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      const data = JSON.stringify({ active: activeItems, done: doneItems }, null, 2);
-      const blob = new Blob([data], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `kickboxen-anfaenger-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById('importBtn').addEventListener('click', () => {
-      document.getElementById('importFile').click();
-    });
-
-    document.getElementById('importFile').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (Array.isArray(parsed.active) && Array.isArray(parsed.done)) {
-            activeItems = parsed.active;
-            doneItems = parsed.done;
-            render(); renderDone();
-            alert('Backup erfolgreich geladen.');
-          } else {
-            alert('Ungültiges Dateiformat.');
-          }
-        } catch {
-          alert('Fehler beim Lesen der Backup-Datei.');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-
-    render();
-    renderDone();
+    loadList();
   </script>
 </body>
 </html>
