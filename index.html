@@ -22,7 +22,20 @@
       --radius: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-touch-callout: default;
+    }
 
     body {
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -30,16 +43,11 @@
       color: var(--text);
       padding: 12px 12px calc(84px + env(safe-area-inset-bottom));
       line-height: 1.4;
+      touch-action: manipulation;
     }
 
-    .app {
-      max-width: 720px;
-      margin: 0 auto;
-      display: grid;
-      gap: 12px;
-    }
+    .app { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
 
-    /* Kopfzeile */
     .topbar {
       background: var(--card);
       border: 1px solid var(--line);
@@ -51,11 +59,10 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .topbar h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+    .topbar h1 { font-size: 19px; font-weight: 800; }
     .topbar p { font-size: 12px; color: var(--muted); }
     .top-actions { display: flex; gap: 8px; }
 
-    /* Buttons */
     .btn {
       border: 1px solid transparent;
       border-radius: 10px;
@@ -70,19 +77,14 @@
       gap: 6px;
       background: #f1f5f9;
       color: var(--text);
+      touch-action: manipulation;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-ghost { background: #f8fafc; border-color: var(--line); }
-    .btn-danger { background: var(--bad-bg); color: var(--bad-fg); }
 
-    /* Status & Kennzahlen */
-    .strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .kpi {
       background: var(--card);
       border: 1px solid var(--line);
@@ -106,17 +108,10 @@
       align-items: center;
       gap: 8px;
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #94a3b8;
-      flex: 0 0 auto;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: #94a3b8; flex: 0 0 auto; }
     .dot.ok { background: #16a34a; }
     .dot.err { background: #dc2626; }
 
-    /* Desktop/Tablet Tabs */
     .desktop-tabs {
       display: none;
       background: #e2e8f0;
@@ -135,13 +130,8 @@
       color: var(--muted);
       cursor: pointer;
     }
-    .desktop-tabs button.active {
-      background: var(--card);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
+    .desktop-tabs button.active { background: var(--card); color: var(--text); }
 
-    /* Karten & Formular */
     .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -150,11 +140,9 @@
       display: grid;
       gap: 10px;
     }
-    .add-form {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
+    .add-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .add-plus { width: 52px; min-height: 44px; font-size: 22px; font-weight: 800; padding: 0; }
+
     input[type="text"], input[type="password"], input[type="search"] {
       width: 100%;
       min-height: 44px;
@@ -171,13 +159,7 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
-    .filters {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
+    .filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
     .chip {
       flex: 0 0 auto;
@@ -191,15 +173,11 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Kinder-Karten */
     .list { display: grid; gap: 8px; }
     .kid {
+      position: relative;
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px;
@@ -207,25 +185,9 @@
       display: grid;
       gap: 9px;
     }
-    .kid-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .kid-name {
-      font-size: 16px;
-      font-weight: 700;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .kid-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex: 0 0 auto;
-    }
+    .kid-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .kid-name { font-size: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kid-right { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
     .counter {
       font-size: 13px;
       font-weight: 800;
@@ -245,27 +207,59 @@
       font-size: 22px;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .plus:active { background: var(--accent-dark); transform: scale(0.96); }
 
-    .bar-wrap {
-      height: 7px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
+    .gear-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
     }
-    .bar {
-      height: 100%;
-      background: var(--accent);
-      transition: width .2s ease;
+    .gear-btn:active { background: #e2e8f0; }
+
+    .gear-menu {
+      position: absolute;
+      right: 12px;
+      top: 56px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 25;
+      min-width: 175px;
     }
+    .gear-menu button {
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .gear-menu button:active { background: #f1f5f9; }
+    .gear-menu button.danger { color: var(--bad-fg); }
+
+    .bar-wrap { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar { height: 100%; background: var(--accent); transition: width .2s ease; }
     .bar.done { background: #16a34a; }
 
-    .kid-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .kid-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .pill {
       min-height: 36px;
       padding: 0 11px;
@@ -276,6 +270,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .pill.given { background: var(--warn-bg); color: var(--warn-fg); border-color: #fcd34d; }
     .pill.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: #86efac; }
@@ -288,7 +283,6 @@
       gap: 8px;
       font-size: 12px;
       color: var(--muted);
-      flex-wrap: wrap;
     }
     .link-btn {
       border: 0;
@@ -306,21 +300,10 @@
       padding-top: 6px;
       border-top: 1px dashed var(--line);
     }
-    .dates span {
-      font-size: 11px;
-      background: #f1f5f9;
-      padding: 3px 7px;
-      border-radius: 6px;
-    }
+    .dates span { font-size: 11px; background: #f1f5f9; padding: 3px 7px; border-radius: 6px; }
 
-    .empty {
-      text-align: center;
-      padding: 28px 12px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .empty { text-align: center; padding: 28px 12px; color: var(--muted); font-size: 14px; }
 
-    /* Untere Navigation auf Handy/Tablet */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -345,12 +328,8 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .bottom-nav button.active {
-      background: var(--accent);
-      color: #fff;
-    }
+    .bottom-nav button.active { background: var(--accent); color: #fff; }
 
-    /* Modal */
     .modal {
       position: fixed;
       inset: 0;
@@ -418,7 +397,7 @@
     <section class="card" id="activeSection">
       <form class="add-form" id="addForm">
         <input id="nameInput" type="text" placeholder="Neues Kind (Vor- &amp; Nachname)" autocomplete="off" />
-        <button class="btn btn-primary" type="submit">+ Dazu</button>
+        <button class="btn btn-primary add-plus" type="submit" aria-label="Hinzufügen">+</button>
       </form>
 
       <input id="searchActive" type="search" placeholder="Kind suchen..." autocomplete="off" />
@@ -442,7 +421,7 @@
   <nav class="bottom-nav" aria-label="Navigation">
     <button id="navActive" class="active" type="button">Aktiv</button>
     <button id="navDone" type="button">Fertig</button>
-    <button id="navAdd" type="button">+ Kind</button>
+    <button id="navAdd" type="button">+</button>
   </nav>
 
   <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
@@ -476,7 +455,6 @@
 
     let stateData = { active: [], done: [] };
     let currentSha = null;
-    let currentTab = 'active';
     let filterMode = 'all';
 
     const statusDot = document.getElementById('statusDot');
@@ -495,10 +473,7 @@
       statusDot.className = 'dot' + (mode ? ' ' + mode : '');
     }
 
-    function today() {
-      return new Date().toLocaleDateString('de-DE');
-    }
-
+    function today() { return new Date().toLocaleDateString('de-DE'); }
     function makeId() {
       return crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
     }
@@ -530,9 +505,7 @@
       return new TextDecoder().decode(bytes);
     }
 
-    function saveCache() {
-      localStorage.setItem(CACHE_KEY, JSON.stringify(stateData));
-    }
+    function saveCache() { localStorage.setItem(CACHE_KEY, JSON.stringify(stateData)); }
 
     function loadCache() {
       try {
@@ -558,10 +531,7 @@
       try {
         setStatus('Synchronisiere mit GitHub...');
         const res = await fetch(`${githubFileUrl(s)}?ref=${encodeURIComponent(s.branch)}&t=${Date.now()}`, {
-          headers: {
-            Authorization: `Bearer ${s.token}`,
-            Accept: 'application/vnd.github+json'
-          }
+          headers: { Authorization: `Bearer ${s.token}`, Accept: 'application/vnd.github+json' }
         });
 
         if (res.status === 404) {
@@ -648,6 +618,64 @@
       document.getElementById('kpiDone').textContent = stateData.done.length;
     }
 
+    function closeAllMenus() {
+      document.querySelectorAll('.gear-menu').forEach(m => m.remove());
+    }
+
+    function openGearMenu(card, kid, isDone) {
+      const existing = card.querySelector('.gear-menu');
+      closeAllMenus();
+      if (existing) return;
+
+      const menu = document.createElement('div');
+      menu.className = 'gear-menu';
+
+      const renameBtn = document.createElement('button');
+      renameBtn.type = 'button';
+      renameBtn.textContent = 'Name ändern';
+      renameBtn.onclick = () => {
+        closeAllMenus();
+        const next = prompt('Name ändern:', kid.name);
+        if (next && next.trim()) {
+          kid.name = next.trim();
+          render();
+          saveToGitHub();
+        }
+      };
+
+      const undoBtn = document.createElement('button');
+      undoBtn.type = 'button';
+      undoBtn.textContent = isDone ? 'Zurück zu Aktiv' : '−1 Einheit';
+      undoBtn.onclick = () => {
+        closeAllMenus();
+        if (isDone) {
+          stateData.done = stateData.done.filter(x => x.id !== kid.id);
+          stateData.active.unshift({ ...kid, count: 7, dates: (kid.dates || []).slice(0, 7) });
+        } else if (kid.count > 0) {
+          kid.count--;
+          (kid.dates || []).pop();
+        }
+        render();
+        saveToGitHub();
+      };
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'danger';
+      delBtn.textContent = 'Löschen';
+      delBtn.onclick = () => {
+        closeAllMenus();
+        if (!confirm(`"${kid.name}" löschen?`)) return;
+        if (isDone) stateData.done = stateData.done.filter(x => x.id !== kid.id);
+        else stateData.active = stateData.active.filter(x => x.id !== kid.id);
+        render();
+        saveToGitHub();
+      };
+
+      menu.append(renameBtn, undoBtn, delBtn);
+      card.append(menu);
+    }
+
     function renderKid(kid, isDone) {
       const card = document.createElement('article');
       card.className = 'kid';
@@ -687,6 +715,17 @@
         };
         right.append(plus);
       }
+
+      const gear = document.createElement('button');
+      gear.className = 'gear-btn';
+      gear.type = 'button';
+      gear.setAttribute('aria-label', 'Optionen');
+      gear.textContent = '⚙️';
+      gear.onclick = (e) => {
+        e.stopPropagation();
+        openGearMenu(card, kid, isDone);
+      };
+      right.append(gear);
 
       head.append(name, right);
 
@@ -736,60 +775,12 @@
         ? (kid.registered && kid.enrolled ? 'Bereit für normale Gruppe' : 'Zettel noch offen')
         : `Noch ${Math.max(0, 8 - kid.count)} Einheiten`;
 
-      const tools = document.createElement('div');
-      tools.style.display = 'flex';
-      tools.style.gap = '10px';
-
       const datesBtn = document.createElement('button');
       datesBtn.type = 'button';
       datesBtn.className = 'link-btn';
       datesBtn.textContent = 'Termine';
 
-      const editBtn = document.createElement('button');
-      editBtn.type = 'button';
-      editBtn.className = 'link-btn';
-      editBtn.textContent = 'Name';
-      editBtn.onclick = () => {
-        const next = prompt('Name ändern:', kid.name);
-        if (next && next.trim()) {
-          kid.name = next.trim();
-          render();
-          saveToGitHub();
-        }
-      };
-
-      const undoBtn = document.createElement('button');
-      undoBtn.type = 'button';
-      undoBtn.className = 'link-btn';
-      undoBtn.textContent = isDone ? 'Zurück zu Aktiv' : '−1';
-      undoBtn.onclick = () => {
-        if (isDone) {
-          stateData.done = stateData.done.filter(x => x.id !== kid.id);
-          const copy = { ...kid, count: 7, dates: (kid.dates || []).slice(0, 7) };
-          stateData.active.unshift(copy);
-        } else if (kid.count > 0) {
-          kid.count--;
-          (kid.dates || []).pop();
-        }
-        render();
-        saveToGitHub();
-      };
-
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'link-btn';
-      delBtn.style.color = 'var(--bad-fg)';
-      delBtn.textContent = 'Löschen';
-      delBtn.onclick = () => {
-        if (!confirm(`"${kid.name}" löschen?`)) return;
-        if (isDone) stateData.done = stateData.done.filter(x => x.id !== kid.id);
-        else stateData.active = stateData.active.filter(x => x.id !== kid.id);
-        render();
-        saveToGitHub();
-      };
-
-      tools.append(datesBtn, editBtn, undoBtn, delBtn);
-      sub.append(meta, tools);
+      sub.append(meta, datesBtn);
 
       const datesBox = document.createElement('div');
       datesBox.className = 'dates hidden';
@@ -811,6 +802,7 @@
     }
 
     function render() {
+      closeAllMenus();
       const qA = searchActive.value.trim().toLowerCase();
       const filteredA = stateData.active.filter(k => {
         if (qA && !k.name.toLowerCase().includes(qA)) return false;
@@ -840,7 +832,6 @@
     }
 
     function switchTab(tab) {
-      currentTab = tab;
       const isActive = tab === 'active';
       activeSection.classList.toggle('hidden', !isActive);
       doneSection.classList.toggle('hidden', isActive);
@@ -849,6 +840,11 @@
       document.getElementById('navActive').classList.toggle('active', isActive);
       document.getElementById('navDone').classList.toggle('active', !isActive);
     }
+
+    document.addEventListener('click', closeAllMenus);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '1' && document.activeElement?.tagName !== 'INPUT') e.preventDefault();
+    });
 
     document.getElementById('addForm').addEventListener('submit', e => {
       e.preventDefault();
