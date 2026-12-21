@@ -2,249 +2,469 @@
 <html lang="de">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Kickboxen Anfängerkurs – Liste</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Kickboxen Anfängerkurs</title>
   <style>
     :root {
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --line: #e2e8f0;
       --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --green: #16a34a;
-      --green-bg: #dcfce7;
-      --red: #dc2626;
-      --red-bg: #fee2e2;
-      --amber-bg: #fef3c7;
+      --accent-dark: #1d4ed8;
+      --ok-bg: #dcfce7;
+      --ok-fg: #166534;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+      --bad-bg: #fee2e2;
+      --bad-fg: #991b1b;
+      --radius: 14px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      font-family: Inter, system-ui, -apple-system, sans-serif;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
+      padding: 12px 12px calc(84px + env(safe-area-inset-bottom));
       line-height: 1.4;
     }
-    .container { max-width: 780px; margin: 0 auto; }
-    header {
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    /* Kopfzeile */
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
-    h1 { font-size: 20px; font-weight: 700; }
-    .subtitle { font-size: 13px; color: var(--muted); }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .topbar h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+    .topbar p { font-size: 12px; color: var(--muted); }
+    .top-actions { display: flex; gap: 8px; }
 
-    .tabs {
+    /* Buttons */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      min-height: 40px;
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost { background: #f8fafc; border-color: var(--line); }
+    .btn-danger { background: var(--bad-bg); color: var(--bad-fg); }
+
+    /* Status & Kennzahlen */
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .kpi strong { display: block; font-size: 20px; font-weight: 800; }
+    .kpi span { font-size: 11px; color: var(--muted); }
+    .kpi.warn strong { color: var(--warn-fg); }
+    .kpi.ok strong { color: var(--ok-fg); }
+
+    .status-line {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--muted);
       display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #94a3b8;
+      flex: 0 0 auto;
+    }
+    .dot.ok { background: #16a34a; }
+    .dot.err { background: #dc2626; }
+
+    /* Desktop/Tablet Tabs */
+    .desktop-tabs {
+      display: none;
       background: #e2e8f0;
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 12px;
       gap: 4px;
     }
-    .tab-btn {
+    .desktop-tabs button {
+      flex: 1;
       border: 0;
       background: transparent;
-      padding: 7px 12px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 600;
+      min-height: 38px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--muted);
       cursor: pointer;
     }
-    .tab-btn.active { background: var(--card); color: var(--text); }
-
-    .status-bar {
+    .desktop-tabs button.active {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
 
+    /* Karten & Formular */
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .add-form { display: flex; gap: 8px; margin-bottom: 12px; }
-    input[type="text"], input[type="password"] {
-      flex: 1;
-      padding: 9px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-    .btn {
-      border: 0;
-      padding: 9px 13px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-ghost { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: var(--red-bg); color: #991b1b; }
-
-    ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 12px;
-      background: #fff;
+      display: grid;
+      gap: 10px;
     }
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .add-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .item-name { font-weight: 600; font-size: 15px; }
-    .item-actions { display: flex; align-items: center; gap: 6px; }
-    .count-badge {
-      background: #f1f5f9;
-      padding: 5px 8px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 13px;
+    input[type="text"], input[type="password"], input[type="search"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
     }
-    .plus-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 0;
-      background: var(--accent);
-      color: #fff;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
-    .progress-wrap {
-      height: 6px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0;
-    }
-    .progress-bar { height: 100%; background: var(--accent); transition: width .2s; }
-    .progress-bar.done { background: var(--green); }
 
-    .item-bottom { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .pill {
-      border: 1px solid var(--border);
+    .filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
       background: #f8fafc;
       color: var(--muted);
-      padding: 5px 10px;
-      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
-    .pill.given { background: var(--amber-bg); color: #92400e; border-color: #fcd34d; }
-    .pill.returned { background: var(--green-bg); color: #166534; border-color: #86efac; }
-    .pill.missing { background: var(--red-bg); color: #991b1b; border-color: #fca5a5; }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
+    /* Kinder-Karten */
+    .list { display: grid; gap: 8px; }
+    .kid {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      display: grid;
+      gap: 9px;
+    }
+    .kid-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kid-name {
+      font-size: 16px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .kid-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+    .counter {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      min-width: 48px;
+      text-align: center;
+    }
+    .plus {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .plus:active { background: var(--accent-dark); transform: scale(0.96); }
+
+    .bar-wrap {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar {
+      height: 100%;
+      background: var(--accent);
+      transition: width .2s ease;
+    }
+    .bar.done { background: #16a34a; }
+
+    .kid-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.given { background: var(--warn-bg); color: var(--warn-fg); border-color: #fcd34d; }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: #86efac; }
+    .pill.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: #fca5a5; }
+
+    .kid-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .link-btn {
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .dates {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+    }
+    .dates span {
+      font-size: 11px;
+      background: #f1f5f9;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Untere Navigation auf Handy/Tablet */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      z-index: 30;
+    }
+    .bottom-nav button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bottom-nav button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Modal */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.5);
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
-    .modal-box {
+    .sheet {
       background: #fff;
-      border-radius: 12px;
-      padding: 16px;
       width: 100%;
-      max-width: 420px;
+      max-width: 520px;
+      border-radius: 18px 18px 0 0;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
       display: grid;
       gap: 10px;
+      max-height: 90dvh;
+      overflow-y: auto;
     }
-    .modal-box label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+    .sheet h2 { font-size: 17px; font-weight: 800; }
+    .sheet label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .sheet-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+
     .hidden { display: none !important; }
+
+    @media (min-width: 640px) {
+      body { padding: 20px; }
+      .desktop-tabs { display: flex; }
+      .bottom-nav { display: none; }
+      .modal { align-items: center; padding: 16px; }
+      .sheet { border-radius: 16px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <div class="app">
+    <header class="topbar">
       <div>
         <h1>Kickboxen Anfängerkurs</h1>
-        <div class="subtitle">8 Einheiten · Zettel verteilt &amp; zurück · GitHub-Sync</div>
+        <p>8 Einheiten → normale Gruppe · Zettel-Tracking</p>
       </div>
-      <div class="header-actions">
-        <div class="tabs">
-          <button id="activeTab" class="tab-btn active" type="button">Aktiv</button>
-          <button id="doneTab" class="tab-btn" type="button">Fertig</button>
-        </div>
-        <button id="syncBtn" class="btn btn-ghost" type="button">Neu laden</button>
-        <button id="settingsBtn" class="btn btn-ghost" type="button">GitHub Verbindung</button>
+      <div class="top-actions">
+        <button id="reloadBtn" class="btn btn-ghost" type="button">Sync</button>
+        <button id="settingsBtn" class="btn btn-ghost" type="button">GitHub</button>
       </div>
     </header>
 
-    <div class="status-bar">
-      <span id="statusText">Nicht verbunden</span>
-      <span id="countsText">0 aktiv · 0 fertig</span>
+    <section class="strip">
+      <div class="kpi"><strong id="kpiActive">0</strong><span>Aktiv</span></div>
+      <div class="kpi warn"><strong id="kpiMissing">0</strong><span>Zettel offen</span></div>
+      <div class="kpi ok"><strong id="kpiDone">0</strong><span>Fertig</span></div>
+    </section>
+
+    <div class="status-line">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">Bereit</span>
+    </div>
+
+    <div class="desktop-tabs">
+      <button id="tabActiveDesktop" class="active" type="button">Aktive Kinder</button>
+      <button id="tabDoneDesktop" type="button">Fertige Kinder</button>
     </div>
 
     <section class="card" id="activeSection">
       <form class="add-form" id="addForm">
-        <input id="nameInput" type="text" placeholder="Kind hinzufügen..." autocomplete="off" />
-        <button class="btn btn-primary" type="submit">+ Hinzufügen</button>
+        <input id="nameInput" type="text" placeholder="Neues Kind (Vor- &amp; Nachname)" autocomplete="off" />
+        <button class="btn btn-primary" type="submit">+ Dazu</button>
       </form>
-      <ul id="activeList"></ul>
+
+      <input id="searchActive" type="search" placeholder="Kind suchen..." autocomplete="off" />
+
+      <div class="filters" id="activeFilters">
+        <button class="chip active" data-filter="all" type="button">Alle</button>
+        <button class="chip" data-filter="missing" type="button">Zettel fehlt</button>
+        <button class="chip" data-filter="not-given" type="button">Nicht verteilt</button>
+        <button class="chip" data-filter="almost" type="button">6–7/8</button>
+      </div>
+
+      <div id="activeList" class="list"></div>
     </section>
 
     <section class="card hidden" id="doneSection">
-      <ul id="doneList"></ul>
+      <input id="searchDone" type="search" placeholder="Fertige Kinder suchen..." autocomplete="off" />
+      <div id="doneList" class="list"></div>
     </section>
   </div>
 
-  <div id="settingsModal" class="modal hidden">
-    <div class="modal-box">
-      <h2>GitHub Verbindung (Liste)</h2>
-      <label>
-        GitHub Benutzername
+  <nav class="bottom-nav" aria-label="Navigation">
+    <button id="navActive" class="active" type="button">Aktiv</button>
+    <button id="navDone" type="button">Fertig</button>
+    <button id="navAdd" type="button">+ Kind</button>
+  </nav>
+
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <h2>GitHub-Speicherung</h2>
+      <label>Benutzername
         <input id="ownerInput" type="text" placeholder="abu-omar23" />
       </label>
-      <label>
-        Repository Name
+      <label>Repository
         <input id="repoInput" type="text" placeholder="Datenbank-Kampfpass" />
       </label>
-      <label>
-        Branch
+      <label>Branch
         <input id="branchInput" type="text" value="main" />
       </label>
-      <label>
-        JSON-Dateipfad im Repo
+      <label>JSON-Datei im Repo
         <input id="pathInput" type="text" value="anfaenger.json" />
       </label>
-      <label>
-        GitHub Token
+      <label>Token (nur lokal auf diesem Gerät)
         <input id="tokenInput" type="password" placeholder="github_pat_..." />
       </label>
-      <div class="modal-actions">
-        <button id="closeSettingsBtn" class="btn btn-ghost" type="button">Schließen</button>
+      <div class="sheet-actions">
+        <button id="closeSettingsBtn" class="btn btn-ghost" type="button">Abbrechen</button>
         <button id="saveSettingsBtn" class="btn btn-primary" type="button">Speichern &amp; laden</button>
       </div>
     </div>
@@ -256,19 +476,29 @@
 
     let stateData = { active: [], done: [] };
     let currentSha = null;
+    let currentTab = 'active';
+    let filterMode = 'all';
 
+    const statusDot = document.getElementById('statusDot');
     const statusText = document.getElementById('statusText');
-    const countsText = document.getElementById('countsText');
-    const activeList = document.getElementById('activeList');
-    const doneList = document.getElementById('doneList');
     const activeSection = document.getElementById('activeSection');
     const doneSection = document.getElementById('doneSection');
-    const activeTab = document.getElementById('activeTab');
-    const doneTab = document.getElementById('doneTab');
+    const activeList = document.getElementById('activeList');
+    const doneList = document.getElementById('doneList');
+    const nameInput = document.getElementById('nameInput');
+    const searchActive = document.getElementById('searchActive');
+    const searchDone = document.getElementById('searchDone');
     const settingsModal = document.getElementById('settingsModal');
 
-    function setStatus(msg) { statusText.textContent = msg; }
-    function today() { return new Date().toLocaleDateString('de-DE'); }
+    function setStatus(msg, mode = '') {
+      statusText.textContent = msg;
+      statusDot.className = 'dot' + (mode ? ' ' + mode : '');
+    }
+
+    function today() {
+      return new Date().toLocaleDateString('de-DE');
+    }
+
     function makeId() {
       return crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
     }
@@ -283,55 +513,51 @@
       };
     }
 
-    function checkSettings() {
-      const s = getSettings();
-      if (!s.owner || !s.repo || !s.branch || !s.path || !s.token) {
-        throw new Error('Bitte zuerst GitHub Verbindung eintragen.');
-      }
-      return s;
-    }
-
     function githubFileUrl(s) {
       return `https://api.github.com/repos/${encodeURIComponent(s.owner)}/${encodeURIComponent(s.repo)}/contents/${s.path}`;
     }
 
     function encodeBase64Unicode(text) {
-      return btoa(unescape(encodeURIComponent(text)));
+      const bytes = new TextEncoder().encode(text);
+      let bin = '';
+      bytes.forEach(b => (bin += String.fromCharCode(b)));
+      return btoa(bin);
     }
 
     function decodeBase64Unicode(base64) {
-      return decodeURIComponent(escape(atob(base64.replace(/\n/g, ''))));
+      const bin = atob(base64.replace(/\n/g, ''));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
     }
 
-    function saveLocalCache() {
+    function saveCache() {
       localStorage.setItem(CACHE_KEY, JSON.stringify(stateData));
     }
 
-    function loadLocalCache() {
+    function loadCache() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+        const raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
         stateData = {
-          active: Array.isArray(parsed.active) ? parsed.active : [],
-          done: Array.isArray(parsed.done) ? parsed.done : []
+          active: Array.isArray(raw.active) ? raw.active : [],
+          done: Array.isArray(raw.done) ? raw.done : []
         };
       } catch {
         stateData = { active: [], done: [] };
       }
     }
 
-    async function loadList() {
-      loadLocalCache();
+    async function loadFromGitHub() {
+      loadCache();
       render();
       const s = getSettings();
-
       if (!s.owner || !s.repo || !s.token) {
-        setStatus('Lokaler Cache aktiv · GitHub Token fehlt');
+        setStatus('Nur lokaler Cache – GitHub-Token fehlt');
         return;
       }
 
       try {
-        setStatus('Lade Liste von GitHub...');
-        const res = await fetch(`${githubFileUrl(s)}?ref=${encodeURIComponent(s.branch)}&cache=${Date.now()}`, {
+        setStatus('Synchronisiere mit GitHub...');
+        const res = await fetch(`${githubFileUrl(s)}?ref=${encodeURIComponent(s.branch)}&t=${Date.now()}`, {
           headers: {
             Authorization: `Bearer ${s.token}`,
             Accept: 'application/vnd.github+json'
@@ -340,10 +566,10 @@
 
         if (res.status === 404) {
           currentSha = null;
-          setStatus('Verbunden · Datei noch nicht auf GitHub (wird beim Speichern angelegt)');
+          setStatus('Verbunden – Datei wird beim Speichern angelegt', 'ok');
           return;
         }
-        if (!res.ok) throw new Error('GitHub API konnte Liste nicht laden.');
+        if (!res.ok) throw new Error(`GitHub Fehler (${res.status})`);
 
         const file = await res.json();
         currentSha = file.sha;
@@ -352,40 +578,40 @@
           active: Array.isArray(parsed.active) ? parsed.active : [],
           done: Array.isArray(parsed.done) ? parsed.done : []
         };
-        saveLocalCache();
+        saveCache();
         render();
-        setStatus(`Verbunden · ${s.owner}/${s.repo}/${s.path}`);
+        setStatus(`Sync ok · ${s.owner}/${s.repo}/${s.path}`, 'ok');
       } catch (err) {
-        setStatus(err.message);
+        setStatus(`Offline/Fehler: ${err.message}`, 'err');
       }
     }
 
-    async function saveList() {
-      saveLocalCache();
-      const s = checkSettings();
-
-      async function getLatestSha() {
-        const res = await fetch(`${githubFileUrl(s)}?ref=${encodeURIComponent(s.branch)}&cache=${Date.now()}`, {
-          headers: {
-            Authorization: `Bearer ${s.token}`,
-            Accept: 'application/vnd.github+json'
-          }
-        });
-        if (res.status === 404) return null;
-        if (!res.ok) throw new Error('Aktuelle SHA konnte nicht geladen werden.');
-        const file = await res.json();
-        currentSha = file.sha;
-        return file.sha;
+    async function saveToGitHub() {
+      saveCache();
+      const s = getSettings();
+      if (!s.owner || !s.repo || !s.token) {
+        setStatus('Lokal gespeichert (kein GitHub-Token)');
+        return;
       }
 
-      async function putFile(sha) {
-        const body = {
-          message: 'Anfängerkurs-Liste aktualisiert',
+      async function latestSha() {
+        const res = await fetch(`${githubFileUrl(s)}?ref=${encodeURIComponent(s.branch)}&t=${Date.now()}`, {
+          headers: { Authorization: `Bearer ${s.token}`, Accept: 'application/vnd.github+json' }
+        });
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error('SHA fehlgeschlagen');
+        const json = await res.json();
+        currentSha = json.sha;
+        return json.sha;
+      }
+
+      async function put(sha) {
+        const payload = {
+          message: `Anfängerkurs Update (${today()})`,
           content: encodeBase64Unicode(JSON.stringify(stateData, null, 2)),
           branch: s.branch
         };
-        if (sha) body.sha = sha;
-
+        if (sha) payload.sha = sha;
         return fetch(githubFileUrl(s), {
           method: 'PUT',
           headers: {
@@ -393,158 +619,273 @@
             Accept: 'application/vnd.github+json',
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify(body)
+          body: JSON.stringify(payload)
         });
       }
 
-      let sha = currentSha || await getLatestSha();
-      let res = await putFile(sha);
-      if (res.status === 409) {
-        sha = await getLatestSha();
-        res = await putFile(sha);
-      }
-      if (!res.ok) throw new Error('Speichern auf GitHub fehlgeschlagen.');
-
-      const result = await res.json();
-      currentSha = result.content?.sha || currentSha;
-      setStatus('Gespeichert auf GitHub');
-    }
-
-    async function persist(actionFn) {
-      actionFn();
-      render();
       try {
-        await saveList();
+        setStatus('Speichere auf GitHub...');
+        let sha = currentSha || await latestSha();
+        let res = await put(sha);
+        if (res.status === 409) {
+          sha = await latestSha();
+          res = await put(sha);
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const out = await res.json();
+        currentSha = out.content?.sha || currentSha;
+        setStatus(`Gespeichert · ${today()}`, 'ok');
       } catch (err) {
-        setStatus(`Lokal gespeichert · ${err.message}`);
+        setStatus(`Lokal gesichert · GitHub-Fehler (${err.message})`, 'err');
       }
     }
 
-    function renderCard(it, isDone) {
-      const li = document.createElement('li');
-      li.className = 'item';
+    function updateKpis() {
+      const missingActive = stateData.active.filter(k => !k.enrolled).length;
+      const missingDone = stateData.done.filter(k => !k.enrolled).length;
+      document.getElementById('kpiActive').textContent = stateData.active.length;
+      document.getElementById('kpiMissing').textContent = missingActive + missingDone;
+      document.getElementById('kpiDone').textContent = stateData.done.length;
+    }
 
-      const top = document.createElement('div');
-      top.className = 'item-top';
+    function renderKid(kid, isDone) {
+      const card = document.createElement('article');
+      card.className = 'kid';
 
-      const name = document.createElement('span');
-      name.className = 'item-name';
-      name.textContent = it.name;
+      const head = document.createElement('div');
+      head.className = 'kid-head';
 
-      const actions = document.createElement('div');
-      actions.className = 'item-actions';
+      const name = document.createElement('div');
+      name.className = 'kid-name';
+      name.textContent = kid.name;
 
-      const badge = document.createElement('span');
-      badge.className = 'count-badge';
-      badge.textContent = `${it.count}/8`;
-      actions.append(badge);
+      const right = document.createElement('div');
+      right.className = 'kid-right';
+
+      const counter = document.createElement('span');
+      counter.className = 'counter';
+      counter.textContent = `${kid.count}/8`;
+      right.append(counter);
 
       if (!isDone) {
         const plus = document.createElement('button');
-        plus.className = 'plus-btn';
+        plus.className = 'plus';
         plus.type = 'button';
+        plus.setAttribute('aria-label', 'Einheit hinzufügen');
         plus.textContent = '+';
-        plus.onclick = () => persist(() => {
-          if (it.count < 8) {
-            it.count++;
-            it.dates = it.dates || [];
-            it.dates.push(today());
-            if (it.count === 8) {
-              stateData.active = stateData.active.filter(x => x.id !== it.id);
-              stateData.done.unshift({ ...it, completed: today() });
-            }
+        plus.onclick = () => {
+          if (kid.count >= 8) return;
+          kid.count++;
+          kid.dates = kid.dates || [];
+          kid.dates.push(today());
+          if (kid.count >= 8) {
+            stateData.active = stateData.active.filter(x => x.id !== kid.id);
+            stateData.done.unshift({ ...kid, completed: today() });
           }
-        });
-        actions.append(plus);
+          render();
+          saveToGitHub();
+        };
+        right.append(plus);
       }
 
-      const del = document.createElement('button');
-      del.className = 'btn btn-danger';
-      del.type = 'button';
-      del.textContent = '×';
-      del.onclick = () => persist(() => {
-        if (!confirm(`"${it.name}" löschen?`)) return;
-        if (isDone) stateData.done = stateData.done.filter(x => x.id !== it.id);
-        else stateData.active = stateData.active.filter(x => x.id !== it.id);
-      });
-      actions.append(del);
+      head.append(name, right);
 
-      top.append(name, actions);
+      const barWrap = document.createElement('div');
+      barWrap.className = 'bar-wrap';
+      const bar = document.createElement('div');
+      bar.className = 'bar' + (isDone ? ' done' : '');
+      bar.style.width = `${Math.min(100, (kid.count / 8) * 100)}%`;
+      barWrap.append(bar);
 
-      const progWrap = document.createElement('div');
-      progWrap.className = 'progress-wrap';
-      const prog = document.createElement('div');
-      prog.className = 'progress-bar' + (isDone ? ' done' : '');
-      prog.style.width = `${Math.min(100, (it.count / 8) * 100)}%`;
-      progWrap.append(prog);
+      const pills = document.createElement('div');
+      pills.className = 'kid-pills';
 
-      const bottom = document.createElement('div');
-      bottom.className = 'item-bottom';
+      const given = document.createElement('button');
+      given.type = 'button';
+      given.className = 'pill' + (kid.registered ? ' given' : '');
+      given.textContent = kid.registered ? `Verteilt (${kid.registeredDate || 'ok'})` : 'Zettel verteilen';
+      given.onclick = () => {
+        kid.registered = !kid.registered;
+        kid.registeredDate = kid.registered ? today() : '';
+        render();
+        saveToGitHub();
+      };
 
-      const givenBtn = document.createElement('button');
-      givenBtn.type = 'button';
-      givenBtn.className = 'pill' + (it.registered ? ' given' : '');
-      givenBtn.textContent = it.registered ? `✓ Verteilt (${it.registeredDate || ''})` : 'Zettel verteilen';
-      givenBtn.onclick = () => persist(() => {
-        it.registered = !it.registered;
-        it.registeredDate = it.registered ? today() : '';
-      });
-
-      const retBtn = document.createElement('button');
-      retBtn.type = 'button';
-      retBtn.className = 'pill ' + (it.enrolled ? 'returned' : (isDone ? 'missing' : ''));
-      retBtn.textContent = it.enrolled ? `✓ Zurück (${it.enrolledDate || ''})` : 'Zettel noch nicht zurück';
-      retBtn.onclick = () => persist(() => {
-        it.enrolled = !it.enrolled;
-        it.enrolledDate = it.enrolled ? today() : '';
-        if (it.enrolled && !it.registered) {
-          it.registered = true;
-          it.registeredDate = today();
+      const returned = document.createElement('button');
+      returned.type = 'button';
+      returned.className = 'pill ' + (kid.enrolled ? 'ok' : (isDone ? 'bad' : ''));
+      returned.textContent = kid.enrolled ? `Zurück (${kid.enrolledDate || 'ok'})` : 'Zettel fehlt';
+      returned.onclick = () => {
+        kid.enrolled = !kid.enrolled;
+        kid.enrolledDate = kid.enrolled ? today() : '';
+        if (kid.enrolled && !kid.registered) {
+          kid.registered = true;
+          kid.registeredDate = today();
         }
-      });
+        render();
+        saveToGitHub();
+      };
 
-      bottom.append(givenBtn, retBtn);
-      li.append(top, progWrap, bottom);
-      return li;
+      pills.append(given, returned);
+
+      const sub = document.createElement('div');
+      sub.className = 'kid-sub';
+
+      const meta = document.createElement('span');
+      meta.textContent = isDone
+        ? (kid.registered && kid.enrolled ? 'Bereit für normale Gruppe' : 'Zettel noch offen')
+        : `Noch ${Math.max(0, 8 - kid.count)} Einheiten`;
+
+      const tools = document.createElement('div');
+      tools.style.display = 'flex';
+      tools.style.gap = '10px';
+
+      const datesBtn = document.createElement('button');
+      datesBtn.type = 'button';
+      datesBtn.className = 'link-btn';
+      datesBtn.textContent = 'Termine';
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'link-btn';
+      editBtn.textContent = 'Name';
+      editBtn.onclick = () => {
+        const next = prompt('Name ändern:', kid.name);
+        if (next && next.trim()) {
+          kid.name = next.trim();
+          render();
+          saveToGitHub();
+        }
+      };
+
+      const undoBtn = document.createElement('button');
+      undoBtn.type = 'button';
+      undoBtn.className = 'link-btn';
+      undoBtn.textContent = isDone ? 'Zurück zu Aktiv' : '−1';
+      undoBtn.onclick = () => {
+        if (isDone) {
+          stateData.done = stateData.done.filter(x => x.id !== kid.id);
+          const copy = { ...kid, count: 7, dates: (kid.dates || []).slice(0, 7) };
+          stateData.active.unshift(copy);
+        } else if (kid.count > 0) {
+          kid.count--;
+          (kid.dates || []).pop();
+        }
+        render();
+        saveToGitHub();
+      };
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'link-btn';
+      delBtn.style.color = 'var(--bad-fg)';
+      delBtn.textContent = 'Löschen';
+      delBtn.onclick = () => {
+        if (!confirm(`"${kid.name}" löschen?`)) return;
+        if (isDone) stateData.done = stateData.done.filter(x => x.id !== kid.id);
+        else stateData.active = stateData.active.filter(x => x.id !== kid.id);
+        render();
+        saveToGitHub();
+      };
+
+      tools.append(datesBtn, editBtn, undoBtn, delBtn);
+      sub.append(meta, tools);
+
+      const datesBox = document.createElement('div');
+      datesBox.className = 'dates hidden';
+      if (kid.dates && kid.dates.length) {
+        kid.dates.forEach((d, i) => {
+          const tag = document.createElement('span');
+          tag.textContent = `${i + 1}. ${d}`;
+          datesBox.append(tag);
+        });
+      } else {
+        const tag = document.createElement('span');
+        tag.textContent = 'Noch keine Einheiten';
+        datesBox.append(tag);
+      }
+      datesBtn.onclick = () => datesBox.classList.toggle('hidden');
+
+      card.append(head, barWrap, pills, sub, datesBox);
+      return card;
     }
 
     function render() {
+      const qA = searchActive.value.trim().toLowerCase();
+      const filteredA = stateData.active.filter(k => {
+        if (qA && !k.name.toLowerCase().includes(qA)) return false;
+        if (filterMode === 'missing' && k.enrolled) return false;
+        if (filterMode === 'not-given' && k.registered) return false;
+        if (filterMode === 'almost' && k.count < 6) return false;
+        return true;
+      });
+
       activeList.innerHTML = '';
+      if (!filteredA.length) {
+        activeList.innerHTML = '<div class="empty">Keine aktiven Kinder in dieser Ansicht.</div>';
+      } else {
+        filteredA.forEach(k => activeList.append(renderKid(k, false)));
+      }
+
+      const qD = searchDone.value.trim().toLowerCase();
+      const filteredD = stateData.done.filter(k => !qD || k.name.toLowerCase().includes(qD));
       doneList.innerHTML = '';
-      stateData.active.forEach(it => activeList.append(renderCard(it, false)));
-      stateData.done.forEach(it => doneList.append(renderCard(it, true)));
-      countsText.textContent = `${stateData.active.length} aktiv · ${stateData.done.length} fertig`;
+      if (!filteredD.length) {
+        doneList.innerHTML = '<div class="empty">Noch keine fertigen Kinder.</div>';
+      } else {
+        filteredD.forEach(k => doneList.append(renderKid(k, true)));
+      }
+
+      updateKpis();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      const isActive = tab === 'active';
+      activeSection.classList.toggle('hidden', !isActive);
+      doneSection.classList.toggle('hidden', isActive);
+      document.getElementById('tabActiveDesktop').classList.toggle('active', isActive);
+      document.getElementById('tabDoneDesktop').classList.toggle('active', !isActive);
+      document.getElementById('navActive').classList.toggle('active', isActive);
+      document.getElementById('navDone').classList.toggle('active', !isActive);
     }
 
     document.getElementById('addForm').addEventListener('submit', e => {
       e.preventDefault();
-      const input = document.getElementById('nameInput');
-      const name = input.value.trim();
+      const name = nameInput.value.trim();
       if (!name) return;
-      persist(() => {
-        stateData.active.unshift({
-          id: makeId(), name, count: 0, dates: [],
-          registered: false, enrolled: false, registeredDate: '', enrolledDate: ''
-        });
+      stateData.active.unshift({
+        id: makeId(), name, count: 0, dates: [],
+        registered: false, enrolled: false, registeredDate: '', enrolledDate: ''
       });
-      input.value = '';
-      input.focus();
+      nameInput.value = '';
+      switchTab('active');
+      render();
+      saveToGitHub();
     });
 
-    activeTab.onclick = () => {
-      activeSection.classList.remove('hidden');
-      doneSection.classList.add('hidden');
-      activeTab.classList.add('active');
-      doneTab.classList.remove('active');
-    };
-    doneTab.onclick = () => {
-      activeSection.classList.add('hidden');
-      doneSection.classList.remove('hidden');
-      doneTab.classList.add('active');
-      activeTab.classList.remove('active');
-    };
+    document.querySelectorAll('#activeFilters .chip').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#activeFilters .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterMode = btn.dataset.filter;
+        render();
+      };
+    });
 
-    document.getElementById('syncBtn').onclick = loadList;
+    searchActive.addEventListener('input', render);
+    searchDone.addEventListener('input', render);
+    document.getElementById('tabActiveDesktop').onclick = () => switchTab('active');
+    document.getElementById('tabDoneDesktop').onclick = () => switchTab('done');
+    document.getElementById('navActive').onclick = () => switchTab('active');
+    document.getElementById('navDone').onclick = () => switchTab('done');
+    document.getElementById('navAdd').onclick = () => {
+      switchTab('active');
+      nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => nameInput.focus(), 200);
+    };
+    document.getElementById('reloadBtn').onclick = loadFromGitHub;
+
     document.getElementById('settingsBtn').onclick = () => {
       const s = getSettings();
       document.getElementById('ownerInput').value = s.owner;
@@ -555,6 +896,9 @@
       settingsModal.classList.remove('hidden');
     };
     document.getElementById('closeSettingsBtn').onclick = () => settingsModal.classList.add('hidden');
+    settingsModal.addEventListener('click', e => {
+      if (e.target === settingsModal) settingsModal.classList.add('hidden');
+    });
     document.getElementById('saveSettingsBtn').onclick = () => {
       localStorage.setItem('github_owner', document.getElementById('ownerInput').value.trim() || DEFAULT_OWNER);
       localStorage.setItem('github_repo', document.getElementById('repoInput').value.trim());
@@ -562,10 +906,10 @@
       localStorage.setItem('github_list_path', document.getElementById('pathInput').value.trim() || 'anfaenger.json');
       localStorage.setItem('github_token', document.getElementById('tokenInput').value.trim());
       settingsModal.classList.add('hidden');
-      loadList();
+      loadFromGitHub();
     };
 
-    loadList();
+    loadFromGitHub();
   </script>
 </body>
 </html>
