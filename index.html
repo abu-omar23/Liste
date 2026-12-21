@@ -83,8 +83,9 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-ghost { background: #f8fafc; border-color: var(--line); }
+    .btn-danger { background: var(--bad-bg); color: var(--bad-fg); }
 
-    .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .kpi {
       background: var(--card);
       border: 1px solid var(--line);
@@ -94,7 +95,6 @@
     }
     .kpi strong { display: block; font-size: 20px; font-weight: 800; }
     .kpi span { font-size: 11px; color: var(--muted); }
-    .kpi.warn strong { color: var(--warn-fg); }
     .kpi.ok strong { color: var(--ok-fg); }
 
     .status-line {
@@ -143,7 +143,7 @@
     .add-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
     .add-plus { width: 52px; min-height: 44px; font-size: 22px; font-weight: 800; padding: 0; }
 
-    input[type="text"], input[type="password"], input[type="search"] {
+    input[type="text"], input[type="password"], input[type="search"], input[type="date"] {
       width: 100%;
       min-height: 44px;
       padding: 0 12px;
@@ -185,6 +185,7 @@
       display: grid;
       gap: 9px;
     }
+    .kid.waiting-sheet { border-color: #fcd34d; background: #fffbeb; }
     .kid-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .kid-name { font-size: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .kid-right { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
@@ -209,7 +210,8 @@
       cursor: pointer;
       touch-action: manipulation;
     }
-    .plus:active { background: var(--accent-dark); transform: scale(0.96); }
+    .plus:disabled { background: #94a3b8; cursor: not-allowed; }
+    .plus:active:not(:disabled) { background: var(--accent-dark); transform: scale(0.96); }
 
     .gear-btn {
       width: 38px;
@@ -239,7 +241,7 @@
       flex-direction: column;
       gap: 2px;
       z-index: 25;
-      min-width: 175px;
+      min-width: 190px;
     }
     .gear-menu button {
       border: 0;
@@ -258,6 +260,7 @@
     .bar-wrap { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .bar { height: 100%; background: var(--accent); transition: width .2s ease; }
     .bar.done { background: #16a34a; }
+    .bar.wait { background: #d97706; }
 
     .kid-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .pill {
@@ -314,7 +317,7 @@
       border-top: 1px solid var(--line);
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       z-index: 30;
     }
@@ -354,6 +357,16 @@
     .sheet label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
     .sheet-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
 
+    .date-editor-list { display: grid; gap: 6px; }
+    .date-editor-row {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 8px;
+    }
+    .date-editor-row span { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .date-add-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+
     .hidden { display: none !important; }
 
     @media (min-width: 640px) {
@@ -380,7 +393,6 @@
 
     <section class="strip">
       <div class="kpi"><strong id="kpiActive">0</strong><span>Aktiv</span></div>
-      <div class="kpi warn"><strong id="kpiMissing">0</strong><span>Zettel offen</span></div>
       <div class="kpi ok"><strong id="kpiDone">0</strong><span>Fertig</span></div>
     </section>
 
@@ -406,7 +418,7 @@
         <button class="chip active" data-filter="all" type="button">Alle</button>
         <button class="chip" data-filter="missing" type="button">Zettel fehlt</button>
         <button class="chip" data-filter="not-given" type="button">Nicht verteilt</button>
-        <button class="chip" data-filter="almost" type="button">6–7/8</button>
+        <button class="chip" data-filter="almost" type="button">6–8/8</button>
       </div>
 
       <div id="activeList" class="list"></div>
@@ -421,9 +433,9 @@
   <nav class="bottom-nav" aria-label="Navigation">
     <button id="navActive" class="active" type="button">Aktiv</button>
     <button id="navDone" type="button">Fertig</button>
-    <button id="navAdd" type="button">+</button>
   </nav>
 
+  <!-- GitHub Einstellungen -->
   <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="sheet">
       <h2>GitHub-Speicherung</h2>
@@ -449,6 +461,22 @@
     </div>
   </div>
 
+  <!-- Termine manuell bearbeiten -->
+  <div id="datesModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <h2 id="datesModalTitle">Termine bearbeiten</h2>
+      <div id="dateEditorList" class="date-editor-list"></div>
+      <div class="date-add-row">
+        <input id="newDateInput" type="date" />
+        <button id="addDateBtn" class="btn btn-primary" type="button">+ Termin</button>
+      </div>
+      <div class="sheet-actions">
+        <button id="closeDatesBtn" class="btn btn-ghost" type="button">Abbrechen</button>
+        <button id="saveDatesBtn" class="btn btn-primary" type="button">Speichern</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const CACHE_KEY = 'anwesenheitsliste_v9';
     const DEFAULT_OWNER = 'abu-omar23';
@@ -456,6 +484,9 @@
     let stateData = { active: [], done: [] };
     let currentSha = null;
     let filterMode = 'all';
+    let editingKidRef = null;
+    let editingIsDone = false;
+    let editingDatesDraft = [];
 
     const statusDot = document.getElementById('statusDot');
     const statusText = document.getElementById('statusText');
@@ -467,6 +498,9 @@
     const searchActive = document.getElementById('searchActive');
     const searchDone = document.getElementById('searchDone');
     const settingsModal = document.getElementById('settingsModal');
+    const datesModal = document.getElementById('datesModal');
+    const dateEditorList = document.getElementById('dateEditorList');
+    const newDateInput = document.getElementById('newDateInput');
 
     function setStatus(msg, mode = '') {
       statusText.textContent = msg;
@@ -474,8 +508,35 @@
     }
 
     function today() { return new Date().toLocaleDateString('de-DE'); }
+    function todayIso() { return new Date().toISOString().slice(0, 10); }
+    function isoToDe(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
+    function deToIso(de) {
+      if (!de || !de.includes('.')) return todayIso();
+      const [d, m, y] = de.split('.');
+      return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+    }
     function makeId() {
       return crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+    }
+
+    function isReadyToFinish(kid) {
+      return kid.count >= 8 && !!kid.registered && !!kid.enrolled;
+    }
+
+    function tryFinishKid(kid) {
+      if (isReadyToFinish(kid)) {
+        stateData.active = stateData.active.filter(x => x.id !== kid.id);
+        const alreadyDone = stateData.done.some(x => x.id === kid.id);
+        if (!alreadyDone) {
+          stateData.done.unshift({ ...kid, completed: today(), lastSeenAt: Date.now() });
+        }
+        return true;
+      }
+      return false;
     }
 
     function getSettings() {
@@ -611,15 +672,56 @@
     }
 
     function updateKpis() {
-      const missingActive = stateData.active.filter(k => !k.enrolled).length;
-      const missingDone = stateData.done.filter(k => !k.enrolled).length;
       document.getElementById('kpiActive').textContent = stateData.active.length;
-      document.getElementById('kpiMissing').textContent = missingActive + missingDone;
       document.getElementById('kpiDone').textContent = stateData.done.length;
     }
 
     function closeAllMenus() {
       document.querySelectorAll('.gear-menu').forEach(m => m.remove());
+    }
+
+    function renderDateEditor() {
+      dateEditorList.innerHTML = '';
+      if (!editingDatesDraft.length) {
+        dateEditorList.innerHTML = '<div class="empty" style="padding:12px;">Noch keine Termine eingetragen.</div>';
+        return;
+      }
+      editingDatesDraft.forEach((d, idx) => {
+        const row = document.createElement('div');
+        row.className = 'date-editor-row';
+
+        const num = document.createElement('span');
+        num.textContent = `${idx + 1}.`;
+
+        const input = document.createElement('input');
+        input.type = 'date';
+        input.value = deToIso(d);
+        input.onchange = () => {
+          editingDatesDraft[idx] = isoToDe(input.value);
+        };
+
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'btn btn-danger';
+        rm.textContent = '×';
+        rm.onclick = () => {
+          editingDatesDraft.splice(idx, 1);
+          renderDateEditor();
+        };
+
+        row.append(num, input, rm);
+        dateEditorList.append(row);
+      });
+    }
+
+    function openDatesModal(kid, isDone) {
+      editingKidRef = kid;
+      editingIsDone = isDone;
+      editingDatesDraft = Array.isArray(kid.dates) ? [...kid.dates] : [];
+      document.getElementById('datesModalTitle').textContent = `Termine: ${kid.name}`;
+      newDateInput.value = todayIso();
+      renderDateEditor();
+      datesModal.classList.remove('hidden');
     }
 
     function openGearMenu(card, kid, isDone) {
@@ -629,6 +731,14 @@
 
       const menu = document.createElement('div');
       menu.className = 'gear-menu';
+
+      const datesBtn = document.createElement('button');
+      datesBtn.type = 'button';
+      datesBtn.textContent = 'Termine bearbeiten';
+      datesBtn.onclick = () => {
+        closeAllMenus();
+        openDatesModal(kid, isDone);
+      };
 
       const renameBtn = document.createElement('button');
       renameBtn.type = 'button';
@@ -650,7 +760,12 @@
         closeAllMenus();
         if (isDone) {
           stateData.done = stateData.done.filter(x => x.id !== kid.id);
-          stateData.active.unshift({ ...kid, count: 7, dates: (kid.dates || []).slice(0, 7) });
+          stateData.active.unshift({
+            ...kid,
+            count: Math.min(7, kid.count),
+            dates: (kid.dates || []).slice(0, 7),
+            lastSeenAt: Date.now()
+          });
         } else if (kid.count > 0) {
           kid.count--;
           (kid.dates || []).pop();
@@ -672,13 +787,14 @@
         saveToGitHub();
       };
 
-      menu.append(renameBtn, undoBtn, delBtn);
+      menu.append(datesBtn, renameBtn, undoBtn, delBtn);
       card.append(menu);
     }
 
     function renderKid(kid, isDone) {
       const card = document.createElement('article');
-      card.className = 'kid';
+      const waitingSheet = !isDone && kid.count >= 8 && !(kid.registered && kid.enrolled);
+      card.className = 'kid' + (waitingSheet ? ' waiting-sheet' : '');
 
       const head = document.createElement('div');
       head.className = 'kid-head';
@@ -699,6 +815,7 @@
         const plus = document.createElement('button');
         plus.className = 'plus';
         plus.type = 'button';
+        plus.disabled = kid.count >= 8;
         plus.setAttribute('aria-label', 'Einheit hinzufügen');
         plus.textContent = '+';
         plus.onclick = () => {
@@ -706,10 +823,8 @@
           kid.count++;
           kid.dates = kid.dates || [];
           kid.dates.push(today());
-          if (kid.count >= 8) {
-            stateData.active = stateData.active.filter(x => x.id !== kid.id);
-            stateData.done.unshift({ ...kid, completed: today() });
-          }
+          kid.lastSeenAt = Date.now();
+          tryFinishKid(kid);
           render();
           saveToGitHub();
         };
@@ -732,7 +847,7 @@
       const barWrap = document.createElement('div');
       barWrap.className = 'bar-wrap';
       const bar = document.createElement('div');
-      bar.className = 'bar' + (isDone ? ' done' : '');
+      bar.className = 'bar' + (isDone ? ' done' : (waitingSheet ? ' wait' : ''));
       bar.style.width = `${Math.min(100, (kid.count / 8) * 100)}%`;
       barWrap.append(bar);
 
@@ -746,13 +861,18 @@
       given.onclick = () => {
         kid.registered = !kid.registered;
         kid.registeredDate = kid.registered ? today() : '';
+        if (!kid.registered) {
+          kid.enrolled = false;
+          kid.enrolledDate = '';
+        }
+        if (!isDone) tryFinishKid(kid);
         render();
         saveToGitHub();
       };
 
       const returned = document.createElement('button');
       returned.type = 'button';
-      returned.className = 'pill ' + (kid.enrolled ? 'ok' : (isDone ? 'bad' : ''));
+      returned.className = 'pill ' + (kid.enrolled ? 'ok' : (waitingSheet ? 'bad' : ''));
       returned.textContent = kid.enrolled ? `Zurück (${kid.enrolledDate || 'ok'})` : 'Zettel fehlt';
       returned.onclick = () => {
         kid.enrolled = !kid.enrolled;
@@ -761,6 +881,7 @@
           kid.registered = true;
           kid.registeredDate = today();
         }
+        if (!isDone) tryFinishKid(kid);
         render();
         saveToGitHub();
       };
@@ -771,9 +892,15 @@
       sub.className = 'kid-sub';
 
       const meta = document.createElement('span');
-      meta.textContent = isDone
-        ? (kid.registered && kid.enrolled ? 'Bereit für normale Gruppe' : 'Zettel noch offen')
-        : `Noch ${Math.max(0, 8 - kid.count)} Einheiten`;
+      if (isDone) {
+        meta.textContent = 'Bereit für normale Gruppe';
+      } else if (waitingSheet) {
+        meta.textContent = 'Zettel noch offen – erst danach fertig';
+        meta.style.color = 'var(--warn-fg)';
+        meta.style.fontWeight = '700';
+      } else {
+        meta.textContent = `Noch ${Math.max(0, 8 - kid.count)} Einheiten`;
+      }
 
       const datesBtn = document.createElement('button');
       datesBtn.type = 'button';
@@ -804,13 +931,15 @@
     function render() {
       closeAllMenus();
       const qA = searchActive.value.trim().toLowerCase();
-      const filteredA = stateData.active.filter(k => {
-        if (qA && !k.name.toLowerCase().includes(qA)) return false;
-        if (filterMode === 'missing' && k.enrolled) return false;
-        if (filterMode === 'not-given' && k.registered) return false;
-        if (filterMode === 'almost' && k.count < 6) return false;
-        return true;
-      });
+      const filteredA = stateData.active
+        .filter(k => {
+          if (qA && !k.name.toLowerCase().includes(qA)) return false;
+          if (filterMode === 'missing' && k.enrolled) return false;
+          if (filterMode === 'not-given' && k.registered) return false;
+          if (filterMode === 'almost' && k.count < 6) return false;
+          return true;
+        })
+        .sort((a, b) => (b.lastSeenAt || 0) - (a.lastSeenAt || 0));
 
       activeList.innerHTML = '';
       if (!filteredA.length) {
@@ -820,7 +949,10 @@
       }
 
       const qD = searchDone.value.trim().toLowerCase();
-      const filteredD = stateData.done.filter(k => !qD || k.name.toLowerCase().includes(qD));
+      const filteredD = stateData.done
+        .filter(k => !qD || k.name.toLowerCase().includes(qD))
+        .sort((a, b) => (b.lastSeenAt || 0) - (a.lastSeenAt || 0));
+
       doneList.innerHTML = '';
       if (!filteredD.length) {
         doneList.innerHTML = '<div class="empty">Noch keine fertigen Kinder.</div>';
@@ -852,7 +984,8 @@
       if (!name) return;
       stateData.active.unshift({
         id: makeId(), name, count: 0, dates: [],
-        registered: false, enrolled: false, registeredDate: '', enrolledDate: ''
+        registered: false, enrolled: false, registeredDate: '', enrolledDate: '',
+        lastSeenAt: Date.now()
       });
       nameInput.value = '';
       switchTab('active');
@@ -875,13 +1008,30 @@
     document.getElementById('tabDoneDesktop').onclick = () => switchTab('done');
     document.getElementById('navActive').onclick = () => switchTab('active');
     document.getElementById('navDone').onclick = () => switchTab('done');
-    document.getElementById('navAdd').onclick = () => {
-      switchTab('active');
-      nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => nameInput.focus(), 200);
-    };
     document.getElementById('reloadBtn').onclick = loadFromGitHub;
 
+    // Termine Modal Events
+    document.getElementById('addDateBtn').onclick = () => {
+      if (!newDateInput.value) return;
+      editingDatesDraft.push(isoToDe(newDateInput.value));
+      renderDateEditor();
+    };
+    document.getElementById('closeDatesBtn').onclick = () => datesModal.classList.add('hidden');
+    datesModal.addEventListener('click', e => {
+      if (e.target === datesModal) datesModal.classList.add('hidden');
+    });
+    document.getElementById('saveDatesBtn').onclick = () => {
+      if (!editingKidRef) return;
+      editingKidRef.dates = editingDatesDraft.slice(0, 8);
+      editingKidRef.count = editingKidRef.dates.length;
+      editingKidRef.lastSeenAt = Date.now();
+      if (!editingIsDone) tryFinishKid(editingKidRef);
+      datesModal.classList.add('hidden');
+      render();
+      saveToGitHub();
+    };
+
+    // GitHub Modal Events
     document.getElementById('settingsBtn').onclick = () => {
       const s = getSettings();
       document.getElementById('ownerInput').value = s.owner;
